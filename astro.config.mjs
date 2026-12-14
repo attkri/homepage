@@ -6,6 +6,7 @@ import AutoImport from "astro-auto-import";
 import icon from "astro-icon";
 import { defineConfig, fontProviders, sharpImageService } from "astro/config";
 import config from "./src/config/config.json";
+import { newsArchiveRedirects } from "./src/config/news-archive-2026.mjs";
 import theme from "./src/config/theme.json";
 
 // Helper to parse font string format: "FontName:wght@400;500;600;700"
@@ -47,6 +48,7 @@ export default defineConfig({
   site: config.site.base_url ? config.site.base_url : "http://examplesite.com",
   base: config.site.base_path ? config.site.base_path : "/",
   trailingSlash: config.site.trailing_slash ? "always" : "never",
+  redirects: newsArchiveRedirects,
   image: { service: sharpImageService() },
   vite: { plugins: [tailwindcss()] },
   fonts: fontsConfig,
@@ -75,7 +77,7 @@ export default defineConfig({
         ]);
 
         const pathname = new URL(page).pathname.replace(/\/$/, "") || "/";
-        return !excludedPaths.has(pathname);
+        return !excludedPaths.has(pathname) && !Object.hasOwn(newsArchiveRedirects, pathname);
       },
     }),
     AutoImport({
