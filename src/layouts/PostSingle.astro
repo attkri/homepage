@@ -3,7 +3,7 @@ import dateFormat from "@/lib/utils/dateFormat";
 import { render, type CollectionEntry } from "astro:content";
 import ImageMod from "./components/ImageMod.astro";
 interface Props {
-  post: CollectionEntry<"blog"> | CollectionEntry<"articles"> | CollectionEntry<"news">;
+  post: CollectionEntry<"articles">;
 }
 
 const { post } = Astro.props;

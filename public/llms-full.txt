@@ -60,9 +60,6 @@ pages:
   - url: https://attilakrick.com/artikel/
     title: Fachartikel
     description: Fachartikel zu PowerShell, SQL Server, .NET und KI-Agenten aus realer Projekt- und Schulungspraxis.
-  - url: https://attilakrick.com/news/
-    title: IT-News
-    description: Kuratierte tägliche IT-News mit Relevanz für Projekte.
   - url: https://attilakrick.com/glossar/
     title: Glossar
     description: 68 Fachbegriffe zu PowerShell, T-SQL, .NET und KI.

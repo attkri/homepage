@@ -1,7 +1,6 @@
 ---
 import ImageMod from "@/components/ImageMod.astro";
 import Base from "@/layouts/Base.astro";
-import dateFormat from "@/lib/utils/dateFormat";
 import { markdownify } from "@/lib/utils/textConverter";
 import CallToAction from "@/partials/CallToAction.astro";
 import { Icon } from "astro-icon/components";
@@ -13,16 +12,10 @@ const homepage = await getListPage("homepage", "-index");
 const { banner, service, feature, about } = homepage.data;
 
 const postIndex = await getListPage("articles", "-index");
-const newsIndex = await getListPage("news", "-index");
 const { homepage_title, homepage_description } = postIndex.data;
-const { homepage_title: news_homepage_title, homepage_description: news_homepage_description } = newsIndex.data;
 const posts = (await getSinglePage("articles"))
   .sort((a, b) => new Date(b.data.date!).getTime() - new Date(a.data.date!).getTime())
   .slice(0, 3);
-const latestNews = (await getSinglePage("news")).sort(
-  (a, b) => new Date(b.data.date!).getTime() - new Date(a.data.date!).getTime()
-)[0];
-const latestNewsImage = latestNews?.data.image ?? "/images/legacy/site/news-default.png";
 ---
 
 <Base>
@@ -61,7 +54,6 @@ const latestNewsImage = latestNews?.data.image ?? "/images/legacy/site/news-defa
             <a class="btn btn-outline-primary btn-sm" href="/leistung/#ki-agenten">KI</a>
             <a class="btn btn-outline-primary btn-sm" href="/seminare/">Seminare</a>
             <a class="btn btn-outline-primary btn-sm" href="/artikel/">Fachartikel</a>
-            <a class="btn btn-outline-primary btn-sm" href="/news/">IT-News</a>
           </div>
         </div>
 
@@ -187,55 +179,6 @@ const latestNewsImage = latestNews?.data.image ?? "/images/legacy/site/news-defa
     </div>
   </section>
   <!-- feature -->
-
-  <!-- news -->
-  {
-    latestNews && (
-      <section class="section pb-0">
-        <div class="container">
-          <div class="flex flex-col gap-10">
-            <div class="justify-center row">
-              <div class="lg:col-8">
-                <h2 class="pb-4 text-center" data-aos="fade-up-sm" set:html={markdownify(news_homepage_title!)} />
-                <p class="text-center" data-aos="fade-up-sm" set:html={markdownify(news_homepage_description!)} />
-              </div>
-            </div>
-
-            <div class="p-6 md:p-8 border border-border rounded-xl bg-light/60" data-aos="fade-up-sm">
-              <div class="items-center row gy-5 gx-4 xl:gx-5">
-                <div class="lg:col-5">
-                  <div class="overflow-hidden rounded-xl border border-border bg-white">
-                    <ImageMod
-                      src={latestNewsImage}
-                      width={640}
-                      height={420}
-                      alt={latestNews.data.title}
-                      format="webp"
-                      class="w-full aspect-[16/10] object-cover"
-                    />
-                  </div>
-                </div>
-                <div class="lg:col-7">
-                  <p class="text-sm text-text-light uppercase tracking-[0.16em] pb-3">
-                    {dateFormat(latestNews.data.date!)} · IT-News
-                  </p>
-                  <h3 class="h3 pb-4">
-                    <a href={`/news/${latestNews.id}/`}>{latestNews.data.title}</a>
-                  </h3>
-                  <p class="pb-6" set:html={markdownify(latestNews.data.description)} />
-                  <div class="flex flex-wrap gap-3">
-                    <a class="btn btn-primary" href={`/news/${latestNews.id}/`}>Aktuelle News lesen</a>
-                    <a class="btn btn-outline-primary" href="/news/">Alle IT-News</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    )
-  }
-  <!-- news -->
 
   <!-- profile -->
   <section class="section bg-primary">

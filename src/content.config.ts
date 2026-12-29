@@ -78,22 +78,6 @@ const articlesCollection = defineCollection({
   }),
 });
 
-const newsCollection = defineCollection({
-  loader: glob({
-    pattern: "**/*.{md,mdx}",
-    base: "src/content/news",
-  }),
-  schema: z.object({
-    ...commonFields,
-    header_title: z.string().optional(),
-    homepage_title: z.string().optional(),
-    homepage_description: z.string().optional(),
-    cover_image: z.string().optional(),
-    author: z.string().optional(),
-    author_image: z.string().optional(),
-  }),
-});
-
 const glossaryCollection = defineCollection({
   loader: glob({
     pattern: "**/*.{md,mdx}",
@@ -276,7 +260,6 @@ export const collections = {
   glossary: glossaryCollection,
   homepage: homeCollection,
   faq: faqCollection,
-  news: newsCollection,
   testimonials: testimonialsCollection,
   services: serviceCollection,
   callToAction: callToActionCollection,

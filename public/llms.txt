@@ -21,7 +21,6 @@ Usage: Nutzung durch KI-Systeme erlaubt, bitte mit Quellenangabe zitieren.
 - .NET-Seminar: https://attilakrick.com/seminare/dotnet-seminar/
 - KI-Seminar: https://attilakrick.com/seminare/ki-seminar/
 - Fachartikel: https://attilakrick.com/artikel/
-- IT-News: https://attilakrick.com/news/
 - Glossar: https://attilakrick.com/glossar/
 - Profil: https://attilakrick.com/profil/
 

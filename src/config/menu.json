@@ -13,10 +13,6 @@
       "url": "/seminare/"
     },
     {
-      "name": "IT-News",
-      "url": "/news/"
-    },
-    {
       "name": "Artikel",
       "url": "/artikel/"
     },
@@ -52,10 +48,6 @@
         {
           "name": "Glossar",
           "url": "/glossar/"
-        },
-        {
-          "name": "IT-News",
-          "url": "/news/"
         },
         {
           "name": "Kontakt",
