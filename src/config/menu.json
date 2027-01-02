@@ -69,6 +69,10 @@
         {
           "name": "Impressum",
           "url": "/impressum/"
+        },
+        {
+          "name": "Datenschutz",
+          "url": "/datenschutz/"
         }
       ]
     }

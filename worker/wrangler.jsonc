@@ -1,0 +1,18 @@
+{
+  "name": "attilakrick-contact",
+  "main": "./index.ts",
+  "compatibility_date": "2026-10-04",
+  "workers_dev": false,
+  "preview_urls": false,
+  "vars": {
+    "CONTACT_WORKER_ENABLED": "true",
+    "CONTACT_FROM": "Attila Krick <website@mail.kontakt.krick.me>"
+  },
+  "observability": { "enabled": false },
+  "routes": [{ "pattern": "kontakt.krick.me", "custom_domain": true }],
+  "ratelimits": [{
+    "name": "CONTACT_RATE_LIMITER",
+    "namespace_id": "4720262",
+    "simple": { "limit": 3, "period": 60 }
+  }]
+}

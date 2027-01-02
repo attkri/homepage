@@ -1,12 +1,20 @@
 /* navbar toggler */
-input#nav-toggle:checked + label #show-button {
+#nav-toggle {
   @apply hidden;
 }
-input#nav-toggle:checked + label #hide-button {
+#nav-toggle[data-ready] {
+  @apply max-lg:flex;
+}
+#nav-toggle[aria-expanded="true"] #show-button {
+  @apply hidden;
+}
+#nav-toggle[aria-expanded="true"] #hide-button {
   @apply block;
 }
-input#nav-toggle:checked ~ #nav-menu {
+#nav-toggle:not([data-ready]) ~ #nav-menu,
+#nav-toggle[aria-expanded="true"] ~ #nav-menu {
   @apply max-lg:block;
+  @apply max-lg:max-h-[65dvh] max-lg:overflow-y-auto;
 }
 
 /* form style */

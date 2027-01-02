@@ -28,14 +28,13 @@ const { pathname } = Astro.url;
       <Logo />
     </div>
     <!-- navbar toggler -->
-    <input id="nav-toggle" type="checkbox" class="hidden" aria-hidden="true" />
-    <label
-      for="nav-toggle"
-      class="order-3 cursor-pointer flex items-center lg:hidden text-text-dark lg:order-1"
+    <button
+      id="nav-toggle"
+      type="button"
+      class="order-3 cursor-pointer items-center justify-center size-11 text-text-dark focus-visible:outline-2 focus-visible:outline-offset-2"
       aria-label="Menü umschalten"
       aria-controls="nav-menu"
-      role="button"
-      tabindex="0"
+      aria-expanded="false"
     >
       <svg id="show-button" class="h-6 fill-current block" viewBox="0 0 20 20" aria-hidden="true">
         <title>Menü öffnen</title>
@@ -47,7 +46,7 @@ const { pathname } = Astro.url;
           points="11 9 22 9 22 11 11 11 11 22 9 22 9 11 -2 11 -2 9 9 9 9 -2 11 -2"
           transform="rotate(45 10 10)"></polygon>
       </svg>
-    </label>
+    </button>
     <!-- /navbar toggler -->
     <ul id="nav-menu" class="navbar-nav">
       {
@@ -96,3 +95,22 @@ const { pathname } = Astro.url;
     </div>
   </nav>
 </header>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const toggle = document.getElementById("nav-toggle");
+    const nav = toggle?.closest("nav");
+    if (!toggle || !nav || toggle.hasAttribute("data-ready")) return;
+
+    toggle.addEventListener("click", () => {
+      toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
+    });
+    nav.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.focus();
+      }
+    });
+    toggle.setAttribute("data-ready", "");
+  });
+</script>

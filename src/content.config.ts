@@ -239,7 +239,7 @@ const callToActionCollection = defineCollection({
 });
 
 const termsCollection = defineCollection({
-  loader: glob({ pattern: "terms.{md,mdx}", base: "src/content/sections" }),
+  loader: glob({ pattern: "{terms,privacy}.{md,mdx}", base: "src/content/sections" }),
   schema: z.object({
     enable: z.boolean(),
     title: z.string(),

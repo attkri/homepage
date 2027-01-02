@@ -4,8 +4,12 @@ import { getListPage } from "@/lib/contentParser.astro";
 import { markdownify } from "@/lib/utils/textConverter";
 import { render } from "astro:content";
 
-const terms = await getListPage("terms", "terms");
-if (!terms.data.enable) {
+interface Props {
+  documentId?: "terms" | "privacy";
+}
+const { documentId = "terms" } = Astro.props;
+const terms = await getListPage("terms", documentId);
+if (!terms.data.enable || terms.data.draft) {
   return null;
 }
 const { header } = terms.data;
@@ -28,7 +32,7 @@ const { Content } = await render(terms);
         <div class="lg:col-8">
           <article>
             <div class="content">
-              <Content />
+              <Content formEnabled={import.meta.env.CONTACT_FORM_ENABLED === "true"} />
             </div>
           </article>
         </div>

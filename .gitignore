@@ -30,6 +30,8 @@ dist/
 .astro/
 .env
 .env.production
+.wrangler/
+.dev.vars*
 tsconfig.tsbuildinfo
 
 

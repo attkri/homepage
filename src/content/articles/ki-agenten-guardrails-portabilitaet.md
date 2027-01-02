@@ -74,7 +74,7 @@ Klingt einfach - ist es aber nicht. Beide Fragen beantwortet ein einfacher Assis
 - "Mach aus den Bonus-Rückständen ein sauberes Nachfass-Paket zur Freigabe: Kontaktliste, Mail-Entwürfe pro Hersteller und ein Eskalationsplan (wer wird wann informiert)."
 - "Lege pro Hersteller eine Aufgabe an (Status, nächster Schritt, Frist). Hänge die wichtigsten Fakten als kurze Notiz an, damit niemand wieder von vorn suchen muss."
 
-Der Agent erledigt das, weil er direkten Zugang zu den Datenbanken hat und die Firmenlogik kennt. Dieser Dialog entfällt komplett. Wie eine solche kontrollierte Datenbankanbindung technisch funktioniert, zeigt der Artikel [MCP und SQL Server: KI-Abfragen kontrolliert einsetzen](/artikel/ki-mcp-sql-server-db-abfrage/).
+Der Agent erledigt das, weil er direkten Zugang zu den Datenbanken hat und die Firmenlogik kennt. Dieser Dialog entfällt komplett. Wie eine solche kontrollierte Datenbankanbindung technisch funktioniert, zeigt der Artikel [MCP und SQL Server: KI-Abfragen kontrolliert einsetzen](/artikel/ki_mcp_sql_server_db_abfrage/).
 
 **Rückstände sehen (Assistent) vs Nachfass-Paket fertigstellen (Agent):**
 

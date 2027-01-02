@@ -12,6 +12,24 @@
 }
 
 /* aos animation */
+/* AOS hides elements and disables pointer events even before initialization. */
+[data-aos]:not(.aos-init) {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  pointer-events: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    pointer-events: auto !important;
+  }
+  .spin-animation {
+    animation: none;
+  }
+}
 [data-aos="fade-up-sm"] {
   transform: translateY(30px);
   opacity: 0;

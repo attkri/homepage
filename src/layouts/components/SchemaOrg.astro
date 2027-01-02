@@ -75,6 +75,7 @@ const labelMap: Record<string, string> = {
   profil: "Profil",
   kontakt: "Kontakt",
   impressum: "Impressum",
+  datenschutz: "Datenschutz",
   glossar: "Glossar",
   kategorien: "Kategorien",
   suchen: "Suchen",
@@ -175,6 +176,6 @@ const schemas = [websiteSchema, breadcrumbSchema, articleSchema, personSchema].f
 
 {
   schemas.map((schema) => (
-    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
   ))
 }

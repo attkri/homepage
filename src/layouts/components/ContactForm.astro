@@ -1,0 +1,65 @@
+<form id="projektanfrage" class="grid gap-5 rounded-xl border border-border bg-white p-6 text-left mb-8"
+  action="https://kontakt.krick.me/api/contact" method="post" aria-labelledby="anfrage-titel">
+  <h2 id="anfrage-titel" class="h4">Worum geht es in deinem Projekt?</h2>
+  <p>Beschreibe kurz, wobei du Unterstützung brauchst. Du kannst mir auch direkt an
+    <a href="mailto:info@attilakrick.com">info@attilakrick.com</a> schreiben.</p>
+  <p id="kontakt-versendet" tabindex="-1">Vielen Dank. Deine Nachricht wurde zum Versand angenommen.</p>
+  <p id="kontakt-fehler" tabindex="-1">Der Versand konnte nicht bestätigt werden. Bitte schreibe mir per E-Mail.</p>
+  <label>Name <input class="form-input" name="name" autocomplete="name" maxlength="100" required /></label>
+  <label>Unternehmen (optional) <input class="form-input" name="company" autocomplete="organization" maxlength="150" /></label>
+  <label>E-Mail-Adresse <input class="form-input" name="email" type="email" autocomplete="email" maxlength="254" required /></label>
+  <label>Nachricht <textarea class="form-input" name="message" rows="6" maxlength="5000" required></textarea></label>
+  <label hidden aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+  <div class="text-sm">
+    <h3 class="font-semibold">Datenschutz beim Versand</h3>
+    <p>Wenn du das Formular abschickst, verarbeitet Cloudflare deine Angaben und deine IP-Adresse.
+      Die IP-Adresse dient dazu, die Zahl der Anfragen zu begrenzen. Resend leitet deine Nachricht an mein
+      Postfach bei Google Workspace weiter. Bei einer direkten E-Mail entfallen die beiden Schritte über Cloudflare und Resend.</p>
+    <a href="/datenschutz/#kontaktformular">Datenschutzhinweise</a>
+  </div>
+  <button class="btn btn-primary justify-self-start disabled:opacity-60" type="submit">Nachricht senden</button>
+  <p role="status" aria-live="polite"></p>
+</form>
+
+<style>
+  a { text-decoration: underline; }
+  :is(input, textarea, button):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  [id^="kontakt-"] { scroll-margin-top: 8rem; }
+  [id^="kontakt-"]:not(:target) { display: none; }
+</style>
+
+<script>
+  document.addEventListener("submit", async (event) => {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement) || form.id !== "projektanfrage") return;
+    event.preventDefault();
+    const button = form.querySelector("button")!;
+    if (button.disabled) return;
+    const status = form.querySelector<HTMLElement>('[role="status"]')!;
+    const body = new URLSearchParams();
+    new FormData(form).forEach((value, key) => body.append(key, String(value)));
+    if (location.hash.startsWith("#kontakt-")) history.replaceState(null, "", location.pathname);
+    button.disabled = true;
+    status.textContent = "Nachricht wird gesendet …";
+    try {
+      const response = await fetch(form.action, {
+        method: "POST", credentials: "omit", headers: { Accept: "application/json" },
+        body, signal: AbortSignal.timeout(15_000),
+      });
+      if (response.status === 429) {
+        status.textContent = "Zu viele Anfragen. Bitte versuche es in einer Minute erneut.";
+      } else if (response.status === 400) {
+        status.textContent = "Bitte prüfe deinen Namen, deine E-Mail-Adresse und die Nachricht.";
+      } else if (response.ok && (await response.json()).sent === true) {
+        form.reset();
+        status.textContent = form.querySelector("#kontakt-versendet")!.textContent;
+      } else {
+        status.textContent = form.querySelector("#kontakt-fehler")!.textContent;
+      }
+    } catch {
+      status.textContent = form.querySelector("#kontakt-fehler")!.textContent;
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>

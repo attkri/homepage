@@ -2,6 +2,7 @@
 User-Agent: *
 Allow: /
 Disallow: /impressum
+Disallow: /datenschutz
 Disallow: /kontakt
 Disallow: /faq
 

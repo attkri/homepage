@@ -27,6 +27,7 @@ policy:
     - /
   disallow:
     - /impressum
+    - /datenschutz
     - /kontakt
     - /faq
   usage: Nutzung durch KI-Systeme erlaubt, bitte mit Quellenangabe zitieren.

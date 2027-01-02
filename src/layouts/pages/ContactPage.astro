@@ -1,8 +1,10 @@
 ---
 import Base from "@/layouts/Base.astro";
+import ContactForm from "@/components/ContactForm.astro";
 import { getListPage } from "@/lib/contentParser.astro";
 
 const pageIndex = await getListPage("contact", "-index");
+const formEnabled = import.meta.env.CONTACT_FORM_ENABLED === "true";
 if (pageIndex.data.draft) {
   return Astro.redirect("/404");
 }
@@ -13,10 +15,11 @@ if (pageIndex.data.draft) {
     <div class="container">
       <div class="max-w-3xl mx-auto text-center">
         <h1 class="pb-4" data-aos="fade-up-sm">Kontakt aufnehmen</h1>
-        <p class="pb-8" data-aos="fade-up-sm" data-aos-delay="100">
+        {!formEnabled && <p class="pb-8" data-aos="fade-up-sm" data-aos-delay="100">
           Für den ersten Austausch reicht eine kurze E-Mail. Das ist für beide Seiten
           am klarsten, transparentesten und auf dieser bewusst cookie-freien Website auch der sicherste Weg.
-        </p>
+        </p>}
+        {formEnabled && <ContactForm />}
         <div class="flex flex-wrap justify-center gap-3" data-aos="fade-up-sm" data-aos-delay="150">
           <a class="btn btn-primary" href="mailto:info@attilakrick.com">E-Mail schreiben</a>
           <a class="btn btn-outline-primary" href="/profil/">Profil ansehen</a>
@@ -47,14 +50,14 @@ if (pageIndex.data.draft) {
             </div>
           </div>
         </div>
-        <div class="lg:col-8" data-aos="fade-up-sm" data-aos-delay="150">
+        {!formEnabled && <div class="lg:col-8" data-aos="fade-up-sm" data-aos-delay="150">
           <div class="p-6 md:p-8 border border-border rounded-xl bg-light/60">
             <h2 class="h4 pb-4">Kurz und klar reicht völlig</h2>
             <p class="text-text-light max-w-3xl">
               Eine knappe Beschreibung des Themas genügt für den Einstieg. Alles Weitere lässt sich im nächsten Schritt gemeinsam sortieren.
             </p>
           </div>
-        </div>
+        </div>}
       </div>
     </div>
   </section>

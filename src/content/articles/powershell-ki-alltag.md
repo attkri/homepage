@@ -96,7 +96,7 @@ Ziel, Fachsprache und Grenzen – das sind die Stellschrauben auf der inhaltlich
 
 Im KI-Umfeld tauchen drei Konzepte immer wieder auf. Für den PowerShell-Alltag lohnt es sich, den Unterschied zu kennen – nicht als akademische Definition, sondern als praktische Orientierung, die bestimmt, wie viel Autonomie man der KI gibt und wie viel Fachwissen dafür nötig ist.
 
-**KI-Assistenz** ist das, was die meisten bereits nutzen: Ich frage, die KI antwortet, ich entscheide und tippe. [Copilot](/artikel/ki-vscode-github-copilot-agent-powershell-nutzen/) schlägt eine Code-Zeile vor, ich drücke Tab oder nicht. ChatGPT liefert ein Skript, ich kopiere es in meinen Editor. Die Kontrolle bleibt vollständig bei mir – aber die Arbeit eben auch.
+**KI-Assistenz** ist das, was die meisten bereits nutzen: Ich frage, die KI antwortet, ich entscheide und tippe. [Copilot](/artikel/ki_vscode_github_copilot_agent_powershell_nutzen/) schlägt eine Code-Zeile vor, ich drücke Tab oder nicht. ChatGPT liefert ein Skript, ich kopiere es in meinen Editor. Die Kontrolle bleibt vollständig bei mir – aber die Arbeit eben auch.
 
 **Ein Skill** geht einen Schritt weiter: Eine wiederverwendbare Arbeitsanweisung, die der KI sagt, _wie_ sie an eine bestimmte Aufgabe herangehen soll. Das kann ein Satz von Regeln sein – etwa wie PowerShell-Skripte in einer bestimmten Umgebung strukturiert, getestet und dokumentiert werden sollen. Der Skill ersetzt kein Fachwissen. Er macht bestehendes Fachwissen für die KI nutzbar und sorgt dafür, dass dieselbe Aufgabe beim zehnten Mal genauso sauber gelöst wird wie beim ersten.
 
